@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <!-- Panel visibility -->
+        <entry name="panelShowClaude" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="panelShowCodex" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="panelShowAgy" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="panelShowDeepseek" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <!-- Popup visibility -->
+        <entry name="popupShowClaude" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="popupShowCodex" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="popupShowAgy" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="popupShowDeepseek" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="popupShowLocal" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="popupShowModels" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="popupShowLaunchButtons" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <!-- Behavior & Hot Meter thresholds -->
+        <entry name="refreshMinutes" type="Int">
+            <default>5</default>
+            <min>1</min>
+            <max>60</max>
+        </entry>
+        <entry name="glowThreshold" type="Int">
+            <default>70</default>
+            <min>10</min>
+            <max>95</max>
+        </entry>
+        <entry name="fireThreshold" type="Int">
+            <default>90</default>
+            <min>20</min>
+            <max>100</max>
+        </entry>
+        <entry name="enableFireEffects" type="Bool">
+            <default>true</default>
+        </entry>
+    </group>
+</kcfg>

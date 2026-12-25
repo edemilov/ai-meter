@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Emil Emilov"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "KDE Plasma 6 panel widget showing AI plan usage (Claude, Codex, agy), DeepSeek balance, and local Ollama + GPU state in the Hot Meter style",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.edemilov.aimeter",
+        "License": "GPL-2.0-or-later",
+        "Name": "AI Meter",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

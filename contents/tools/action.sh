@@ -13,6 +13,27 @@ launch_detached() {
     nohup "$@" >/dev/null 2>&1 </dev/null &
 }
 
+launch_terminal() {
+    local cmd="$1"
+    local sh_bin="${SHELL:-/bin/bash}"
+    if [[ -n "${TERMINAL:-}" ]] && command -v "$TERMINAL" >/dev/null 2>&1; then
+        launch_detached "$TERMINAL" -e "$sh_bin" -lic "$cmd"
+        return 0
+    fi
+    local term
+    for term in konsole kitty foot alacritty ghostty xfce4-terminal mate-terminal gnome-terminal xterm; do
+        if command -v "$term" >/dev/null 2>&1; then
+            case "$term" in
+                gnome-terminal) launch_detached "$term" -- "$sh_bin" -lic "$cmd" ;;
+                mate-terminal|xfce4-terminal) launch_detached "$term" -x "$sh_bin" -lic "$cmd" ;;
+                *) launch_detached "$term" -e "$sh_bin" -lic "$cmd" ;;
+            esac
+            return 0
+        fi
+    done
+    return 1
+}
+
 launch_desktop() {
     local app="$1"
     if command -v gtk-launch >/dev/null 2>&1; then
@@ -44,22 +65,22 @@ case "$ACTION" in
         fi
         ;;
     launch-claude-cli)
-        launch_detached konsole -e zsh -lic 'claude'
+        launch_terminal 'claude'
         ;;
     launch-claude-desktop)
         launch_desktop com.anthropic.Claude
         ;;
     launch-codex-cli)
-        launch_detached konsole -e zsh -lic 'codex'
+        launch_terminal 'codex'
         ;;
     launch-agy-cli)
-        launch_detached konsole -e zsh -lic 'agy'
+        launch_terminal 'agy'
         ;;
     launch-antigravity)
         launch_desktop antigravity
         ;;
     launch-deepseek-cli)
-        launch_detached konsole -e zsh -lic 'opencode -m deepseek/deepseek-flash'
+        launch_terminal 'opencode -m deepseek/deepseek-flash'
         ;;
     launch-hermes-desktop)
         launch_desktop com.nousresearch.hermes

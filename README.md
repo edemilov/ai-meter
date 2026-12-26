@@ -16,7 +16,25 @@ KDE Plasma 6 panel widget **and** standalone cross-desktop Linux tray/Waybar app
 
 ## Install
 
-### KDE Plasma 6 Widget
+### One-line Online Install (`curl | bash`)
+Auto-detects your desktop (installs the KDE Plasma 6 widget + standalone app on KDE, or the standalone cross-desktop app on GNOME / MATE / XFCE / Hyprland / Niri):
+```bash
+curl -fsSL https://raw.githubusercontent.com/edemilov/ai-meter/main/install.sh | bash
+```
+With options:
+```bash
+# KDE Plasma 6 widget only + restart plasmashell
+curl -fsSL https://raw.githubusercontent.com/edemilov/ai-meter/main/install.sh | bash -s -- --kde --reload
+
+# Standalone cross-desktop app + tray autostart
+curl -fsSL https://raw.githubusercontent.com/edemilov/ai-meter/main/install.sh | bash -s -- --desktop --autostart
+
+# Both KDE widget and standalone app
+curl -fsSL https://raw.githubusercontent.com/edemilov/ai-meter/main/install.sh | bash -s -- --all --reload --autostart
+```
+
+### Local Install (from a git clone)
+#### KDE Plasma 6 Widget
 ```bash
 ./install.sh --copy --reload   # copies to ~/.local/share/plasma/plasmoids/ and restarts plasmashell
 ```
@@ -25,7 +43,7 @@ Or preview in a standalone window first:
 plasmawindowed org.edemilov.aimeter
 ```
 
-### Cross-Desktop App (MATE / GNOME / XFCE / Hyprland / Niri / KDE)
+#### Cross-Desktop App (MATE / GNOME / XFCE / Hyprland / Niri / KDE)
 ```bash
 ./desktop/install-desktop.sh              # installs ~/.local/bin/ai-meter + .desktop launcher
 ./desktop/install-desktop.sh --autostart  # also adds tray autostart

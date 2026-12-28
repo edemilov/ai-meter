@@ -29,6 +29,7 @@ KCM.SimpleKCM {
     property alias cfg_glowThreshold: glowSpin.value
     property alias cfg_fireThreshold: fireSpin.value
     property alias cfg_enableFireEffects: fireFxCb.checked
+    property alias cfg_useFireFlames: fireFlamesCb.checked
 
     Kirigami.FormLayout {
         Layout.fillWidth: true
@@ -135,7 +136,14 @@ KCM.SimpleKCM {
         CheckBox {
             id: fireFxCb
             Kirigami.FormData.label: "Effects:"
-            text: "Enable glow & fire animations"
+            text: "Enable glow & red pulse animations"
+        }
+
+        CheckBox {
+            id: fireFlamesCb
+            leftPadding: Kirigami.Units.gridUnit
+            enabled: fireFxCb.checked
+            text: "Use flame particles at alert threshold (higher GPU/RAM)"
         }
     }
 }

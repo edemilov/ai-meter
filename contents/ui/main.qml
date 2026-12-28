@@ -272,6 +272,7 @@ PlasmoidItem {
                 glowAt: Number(Plasmoid.configuration.glowThreshold) || 70
                 fireAt: Number(Plasmoid.configuration.fireThreshold) || 90
                 enableEffects: Plasmoid.configuration.enableFireEffects
+                useFireFlames: Boolean(Plasmoid.configuration.useFireFlames)
                 hasData: root.hasQuotaData("claude")
                 stale: root.isStale("claude")
                 value: Math.max(0, root.maxWindowPct("claude"))
@@ -286,6 +287,7 @@ PlasmoidItem {
                 glowAt: Number(Plasmoid.configuration.glowThreshold) || 70
                 fireAt: Number(Plasmoid.configuration.fireThreshold) || 90
                 enableEffects: Plasmoid.configuration.enableFireEffects
+                useFireFlames: Boolean(Plasmoid.configuration.useFireFlames)
                 hasData: root.hasQuotaData("codex")
                 stale: root.isStale("codex")
                 value: Math.max(0, root.maxWindowPct("codex"))
@@ -300,6 +302,7 @@ PlasmoidItem {
                 glowAt: Number(Plasmoid.configuration.glowThreshold) || 70
                 fireAt: Number(Plasmoid.configuration.fireThreshold) || 90
                 enableEffects: Plasmoid.configuration.enableFireEffects
+                useFireFlames: Boolean(Plasmoid.configuration.useFireFlames)
                 hasData: root.hasQuotaData("agy")
                 stale: root.isStale("agy")
                 value: Math.max(0, root.maxWindowPct("agy"))

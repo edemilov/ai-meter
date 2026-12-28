@@ -4,7 +4,7 @@
     Compact Hot Meter ring for one cloud quota service in the Plasma panel.
       calm (< 70%):   ring + number, nothing animates
       glow (70..89%): soft amber halo + slow 12 fps pulse
-      fire (>= 90%):  red-orange pulse (25 fps) + rising flames (Fire.qml)
+      alert (>= 90%): crimson pulse waves (20 fps, RedPulse.qml; optional Fire.qml)
       no data:        grey dash "–"
 */
 import QtQuick
@@ -23,6 +23,7 @@ Item {
     property int glowAt: 70
     property int fireAt: 90
     property bool enableEffects: true
+    property bool useFireFlames: false
 
     readonly property int level: (!hasData || !enableEffects) ? 0 : (value >= fireAt ? 2 : (value >= glowAt ? 1 : 0))
     readonly property real heat: !hasData ? 0 : Math.max(0, Math.min(1, (value - glowAt) / Math.max(1, fireAt - glowAt)))
@@ -34,7 +35,7 @@ Item {
     readonly property real stroke: Math.max(2, Math.round(side * 0.09))
 
     readonly property color amber: "#ffb030"
-    readonly property color fireRed: "#ff4a18"
+    readonly property color fireRed: "#ff2a1a"
     function mix(a, b, t) {
         return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t)
     }
@@ -57,8 +58,8 @@ Item {
     Timer {
         running: meter.animate
         repeat: true
-        interval: meter.level === 2 ? 40 : 83
-        readonly property real period: meter.level === 2 ? 700 : 2600
+        interval: meter.level === 2 ? 50 : 83
+        readonly property real period: meter.level === 2 ? 950 : 2600
         onTriggered: {
             meter.phase = (meter.phase + interval / period) % 1
             meter.pulse = 0.775 + 0.225 * Math.cos(meter.phase * 2 * Math.PI)
@@ -131,18 +132,25 @@ Item {
         }
     }
 
-    // Flames (loaded ONLY while burning and visible)
+    // Alert effect (loaded ONLY while >= fireAt and visible):
+    // lightweight RedPulse.qml by default (0 particles, 0 165 Hz redraws);
+    // Fire.qml particles only when opted in via useFireFlames.
     Loader {
         id: fireLoader
         anchors.fill: parent
         active: meter.level === 2 && meter.shown
-        source: Qt.resolvedUrl("Fire.qml")
+        source: Qt.resolvedUrl(meter.useFireFlames ? "Fire.qml" : "RedPulse.qml")
         opacity: Math.max(0, meter.stateEase - 1)
         onLoaded: {
             item.emitRect = Qt.binding(() => Qt.rect((meter.width - meter.ringD) / 2, (meter.height - meter.ringD) / 2, meter.ringD, meter.ringD))
             item.outline = true
-            item.flameRate = 1.0
-            item.emberRate = 1.0
+            if (meter.useFireFlames) {
+                item.flameRate = 1.0
+                item.emberRate = 1.0
+            } else {
+                item.phase = Qt.binding(() => meter.phase)
+                item.pulse = Qt.binding(() => meter.pulse)
+            }
         }
     }
 
